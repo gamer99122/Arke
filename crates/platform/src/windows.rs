@@ -37,6 +37,7 @@ pub mod open_with;
 pub mod open_with_launcher;
 pub mod openinfolder;
 pub mod optical;
+pub mod overlay;
 pub mod packaged;
 pub mod pdf;
 pub mod picker;

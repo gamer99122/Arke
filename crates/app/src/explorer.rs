@@ -66,6 +66,7 @@ mod marquee;
 mod navigation;
 mod op_view;
 pub(crate) mod ops;
+mod overlays;
 mod packed;
 mod paste_data;
 mod path_bar;
@@ -645,6 +646,11 @@ pub(crate) enum AppEvent {
         dir: PathBuf,
         version: u64,
         scan: crate::shell::CloudScan,
+    },
+    /// The icon overlays of a folder's items (`explorer/overlays.rs`).
+    Overlays {
+        dir: PathBuf,
+        scan: overlays::Scan,
     },
     /// The shell hints that the items of this folder changed (`explorer/cloud.rs`).
     CloudFolderHint(PathBuf),
@@ -1233,6 +1239,8 @@ pub(crate) struct Explorer {
     preview_edge: preview::PaneEdge,
     /// Cloud sync states of the current folder (`explorer/cloud.rs`).
     pub(crate) cloud: cloud::CloudStates,
+    /// Icon overlays of the current folder's items (`explorer/overlays.rs`).
+    pub(crate) overlays: overlays::OverlayStates,
     /// The window, pane, preview and column sizes the last render worked out (`view.rs` keeps
     /// them).
     pub(crate) measured: view::Measured,
@@ -1308,6 +1316,8 @@ pub(crate) struct DisplayPrefs {
     pub(crate) show_thumbnails: bool,
     /// Read images and exe icons on network locations too (settings, off by default).
     pub(crate) network_thumbnails: bool,
+    /// Icon overlays over the items' icons (settings, off by default, `explorer/overlays.rs`).
+    pub(crate) icon_overlays: bool,
     /// Names given to mapped drives and network places (settings), shown for their roots.
     pub(crate) place_names: crate::place_names::Names,
     /// Language currently used for input placeholders.
@@ -1335,6 +1345,7 @@ impl DisplayPrefs {
             group: settings.default_grouping(),
             show_thumbnails: settings.show_thumbnails,
             network_thumbnails: settings.network_thumbnails,
+            icon_overlays: settings.icon_overlays,
             place_names: settings.place_names.clone(),
             language: crate::settings::Language::System,
             show_hidden: settings.show_hidden,
@@ -1611,6 +1622,7 @@ impl Explorer {
             preview,
             preview_edge: preview::PaneEdge::default(),
             cloud: cloud::CloudStates::default(),
+            overlays: overlays::OverlayStates::default(),
             measured: view::Measured::new(),
             refresh_flash: refresh_flash::RefreshFlash::default(),
             show_loading: false,
@@ -1732,6 +1744,10 @@ impl Explorer {
         }
         self.display.show_thumbnails = settings.show_thumbnails;
         self.display.network_thumbnails = settings.network_thumbnails;
+        if self.display.icon_overlays != settings.icon_overlays {
+            self.display.icon_overlays = settings.icon_overlays;
+            cx.notify();
+        }
         self.display.place_names = settings.place_names.clone();
         self.tree_setting(settings.details_tree);
         if settings.language != self.display.language {

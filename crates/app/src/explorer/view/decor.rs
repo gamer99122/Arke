@@ -30,7 +30,7 @@ use super::super::details::{link_arrow, with_link_badge};
 use super::super::ops::CutMarks;
 use super::cells::{
     entry_icon, folder_with_pictures, is_system_icon_image, known_folder_icon, known_glyph,
-    lists_shares, own_visual, with_app_badge,
+    lists_shares, own_visual, with_app_badge, with_overlay,
 };
 use super::name_text::NameText;
 use crate::assets::Icon;
@@ -62,6 +62,8 @@ pub(in crate::explorer) struct Marks {
     /// tile shows two lines of the name.
     pub(in crate::explorer) cut_off: Vec<bool>,
     pub(in crate::explorer) cloud: CloudMarks,
+    /// The icon overlays programs registered for them (`explorer/overlays.rs`), by name.
+    pub(in crate::explorer) overlays: super::super::overlays::Marks,
     /// Which of them need a password to be taken out of their archive (empty outside of one).
     pub(in crate::explorer) locked: Vec<bool>,
     /// The words searched for, to mark in their names; `None` without a search.
@@ -135,6 +137,8 @@ pub(in crate::explorer) struct Decoration {
     /// instead (#1660): then it gets the arrow too ([`Self::shows_target`]).
     shortcut: bool,
     app: Option<Arc<RenderImage>>,
+    /// The icon overlay a program registered for the item.
+    overlay: Option<Arc<RenderImage>>,
     cloud: Option<CloudStatus>,
     locked: bool,
     hidden: bool,
@@ -168,6 +172,7 @@ impl Explorer {
                 here.is_some_and(|p| self.in_cloud(p)),
                 self.cloud.snapshot(),
             ),
+            overlays: self.overlays.snapshot(),
             locked: self.locked_flags(names),
             words: self.searched_words(),
         }
@@ -298,6 +303,7 @@ impl Explorer {
             link: entry.is_link(),
             shortcut: entry.extension() == "lnk",
             app: marks.apps.get(k).cloned().flatten(),
+            overlay: marks.overlays.get(&entry.name).cloned(),
             cloud: marks.cloud.of(entry),
             locked: marks.locked.get(k).copied().unwrap_or(false),
             hidden: entry.dimmed(),
@@ -464,6 +470,7 @@ impl Decoration {
         } else {
             visual
         };
+        let visual = with_overlay(visual, self.overlay.clone(), icon);
         with_app_badge(visual, self.app.clone(), icon)
     }
 
@@ -491,6 +498,9 @@ impl Decoration {
         }
         if arrow {
             self.drew("link arrow");
+        }
+        if self.overlay.is_some() {
+            self.drew("icon overlay");
         }
         if self.app.is_some() && super::cells::app_badge_side(icon).is_some() {
             self.drew("app badge");

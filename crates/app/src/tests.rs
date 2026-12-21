@@ -60,6 +60,9 @@ mod follow_rename;
 mod held_up;
 mod idle;
 mod integration_api;
+// The overlay host is Windows's.
+#[cfg(windows)]
+mod icon_overlays;
 mod item_decoration;
 mod keyboard_reach;
 mod known_folder_icons;

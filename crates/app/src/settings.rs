@@ -1139,6 +1139,10 @@ pub(crate) struct Settings {
     /// default since settings version 4 ([`Settings::migrate_to_4`] switched it on once for older
     /// files); off before.
     pub(crate) network_thumbnails: bool,
+    /// Icon overlays over the items' icons, the small pictures programs register (a version control
+    /// program's tick, a sync client's state). Off by default: the extensions that draw them are
+    /// third-party code, run in a helper process (`overlay_host.rs`, `explorer/overlays.rs`).
+    pub(crate) icon_overlays: bool,
     /// Default sort for new tabs; changes also apply to tabs that have not picked their own sort.
     pub(crate) sort_by: SortBy,
     pub(crate) sort_descending: bool,
@@ -1448,6 +1452,7 @@ impl Default for Settings {
             show_extensions: true,
             show_thumbnails: true,
             network_thumbnails: true,
+            icon_overlays: false,
             sort_by: SortBy::default(),
             sort_descending: false,
             folders: FolderOrder::default(),

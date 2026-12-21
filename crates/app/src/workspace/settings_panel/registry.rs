@@ -743,6 +743,13 @@ pub(super) static ROWS: &[Row] = &[
     .words(&["settings.network_thumbnails_words"])
     .holds(on_off!(network_thumbnails)),
     Row::new(
+        (P::Browsing, G::Shown, 65),
+        "icon-overlays",
+        "settings.icon_overlays",
+        files::icon_overlays,
+    )
+    .holds(on_off!(icon_overlays)),
+    Row::new(
         (P::Browsing, G::Shown, 70),
         "folder-sizes",
         "settings.folder_sizes",

@@ -83,6 +83,14 @@ on_off_line!(
     network_thumbnails
 );
 on_off_row!(
+    icon_overlays,
+    Icon::Check,
+    t!("settings.icon_overlays"),
+    Some(t!("settings.icon_overlays_desc")),
+    "icon-overlays",
+    icon_overlays
+);
+on_off_row!(
     folder_sizes,
     Icon::Drive,
     t!("settings.folder_sizes"),

@@ -3109,6 +3109,38 @@ settings.network_thumbnails_words:
   it: rete, nas, condivisione, smb, unc, unità di rete, unità mappata, server, foto, immagini, anteprime, nessuna miniatura
   pl: sieć, nas, udział, smb, unc, zmapowany dysk, dysk sieciowy, serwer, zdjęcia, obrazy, podglądy, bez miniatur
   uk: мережа, nas, спільна папка, smb, unc, мережевий диск, сервер, фото, зображення, перегляд, немає ескізів
+settings.icon_overlays:
+  en: "Icon overlays"
+  zh-TW: "圖示覆疊"
+  zh-CN: "图标叠加"
+  de: "Symbolüberlagerungen"
+  es: "Superposiciones de iconos"
+  pt-BR: "Sobreposições de ícones"
+  ja: "アイコンのオーバーレイ"
+  ru: "Наложения на значки"
+  fr: "Superpositions d'icônes"
+  ko: "아이콘 오버레이"
+  th: "ไอคอนซ้อนทับ"
+  vi: "Lớp phủ biểu tượng"
+  it: "Sovrapposizioni delle icone"
+  pl: "Nakładki na ikony"
+  uk: "Накладки на піктограми"
+settings.icon_overlays_desc:
+  en: "Show status marks over icons, like version control or sync state. Other programs' extensions run in a separate process."
+  zh-TW: "在圖示上顯示狀態標記，例如版本控制或同步狀態。其他程式的擴充功能會在獨立的處理程序中執行。"
+  zh-CN: "在图标上显示状态标记，例如版本控制或同步状态。其他程序的扩展会在单独的进程中运行。"
+  de: "Statusmarkierungen über Symbolen anzeigen, etwa Versionskontrolle oder Synchronisierung. Erweiterungen anderer Programme laufen in einem eigenen Prozess."
+  es: "Muestra marcas de estado sobre los iconos, como el control de versiones o la sincronización. Las extensiones de otros programas se ejecutan en un proceso aparte."
+  pt-BR: "Mostra marcas de status sobre os ícones, como controle de versão ou sincronização. As extensões de outros programas rodam em um processo separado."
+  ja: "バージョン管理や同期の状態などを示すマークをアイコンに重ねて表示します。他のプログラムの拡張機能は別のプロセスで実行されます。"
+  ru: "Показывает значки состояния поверх иконок, например контроль версий или синхронизацию. Расширения других программ работают в отдельном процессе."
+  fr: "Affiche des marques d'état sur les icônes, comme le contrôle de version ou la synchronisation. Les extensions d'autres programmes s'exécutent dans un processus séparé."
+  ko: "버전 관리나 동기화 상태 같은 상태 표시를 아이콘 위에 보여 줍니다. 다른 프로그램의 확장 기능은 별도 프로세스에서 실행됩니다."
+  th: "แสดงเครื่องหมายสถานะบนไอคอน เช่น การควบคุมเวอร์ชันหรือสถานะการซิงค์ ส่วนขยายของโปรแกรมอื่นจะทำงานในโพรเซสแยกต่างหาก"
+  vi: "Hiển thị dấu trạng thái trên biểu tượng, như quản lý phiên bản hoặc đồng bộ. Tiện ích mở rộng của chương trình khác chạy trong một tiến trình riêng."
+  it: "Mostra indicatori di stato sopra le icone, come il controllo versione o la sincronizzazione. Le estensioni di altri programmi vengono eseguite in un processo separato."
+  pl: "Pokazuje znaczniki stanu na ikonach, np. kontrolę wersji lub synchronizację. Rozszerzenia innych programów działają w osobnym procesie."
+  uk: "Показує позначки стану поверх піктограм, як-от керування версіями чи синхронізацію. Розширення інших програм працюють в окремому процесі."
 settings.default_view:
   en: "Default view"
   zh-TW: "預設檢視"

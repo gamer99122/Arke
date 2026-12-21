@@ -105,7 +105,7 @@ settings! {
         insecure_http dav_redirects place_names favorite_names favorite_files hidden_places sidebar_collapsed
         sidebar_peek sidebar_follow
         layout_tip_seen font background_image background_opacity ui_scale sidebar_width
-        sidebar_split show_hidden show_extensions show_thumbnails network_thumbnails
+        sidebar_split show_hidden show_extensions show_thumbnails network_thumbnails icon_overlays
         sort_descending default_icon_size remember_folder_views keep_running open_folders_in_arke
         win_e_opens_arke single_window swipe_nav fast_recycle fast_copy confirm_recycle
         warn_extension_change queue_same_drive verify_copies external_copy double_click_up

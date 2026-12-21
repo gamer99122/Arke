@@ -390,6 +390,11 @@ pub(crate) use super::windows::pdf::render_page as render_pdf_page;
 #[cfg(all(windows, not(test)))]
 pub(crate) use arke_platform::windows::media_info::media_details as read_media_details;
 
+// Icon overlays: the registered identifiers, loaded only in `overlay_host.rs`'s helper process
+// (test builds fake what the host loads).
+#[cfg(all(windows, not(test)))]
+pub(crate) use arke_platform::windows::overlay::Overlays;
+
 // Video in Quick Look (#37): closing a closed video's handles (Linux: its ring's descriptor), and
 // on Windows the player `video_host.rs` runs in its helper process with the 1 ms timer it plays
 // by (test builds play with a fake player; Linux plays in a program of its own)

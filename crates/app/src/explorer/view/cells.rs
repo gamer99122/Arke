@@ -585,6 +585,33 @@ pub(crate) fn with_app_badge(
         .into_any_element()
 }
 
+/// `visual`, an item's icon `icon` wide, with the icon overlay a program registered for it
+/// (`explorer/overlays.rs`) over it: a picture as big as the icon, which is clear but for its mark.
+pub(crate) fn with_overlay(
+    visual: AnyElement,
+    overlay: Option<Arc<RenderImage>>,
+    icon: Pixels,
+) -> AnyElement {
+    let Some(overlay) = overlay else {
+        return visual;
+    };
+    div()
+        .relative()
+        .size(icon)
+        .flex_none()
+        .child(visual)
+        .child(
+            div()
+                .debug_selector(|| "icon-overlay".to_owned())
+                .absolute()
+                .top_0()
+                .left_0()
+                .size(icon)
+                .child(img(overlay).size(icon).object_fit(ObjectFit::Contain)),
+        )
+        .into_any_element()
+}
+
 /// Whether `dir` is a server whose items are its shares, drawn with the network share's icon.
 pub(crate) fn lists_shares(dir: Option<&Path>) -> bool {
     dir.and_then(arke_core::net::share_server).is_some()

@@ -22,6 +22,7 @@
 //!                               remove Arke from this PC (see `uninstall.rs`)
 //!   arke --shell-host           (internal) hidden context menu process, see `shell_host.rs`
 //!   arke --thumb-host           (internal) hidden video thumbnail process, see `thumb_host.rs`
+//!   arke --overlay-host         (internal) hidden icon overlay process, see `overlay_host.rs`
 //!   arke --video-host           (internal) hidden process playing Quick Look's videos, see `video_host.rs`
 //!   arke --phone-host           (internal) hidden process reaching phones and other portable
 //!                               devices, see `phone_host.rs`
@@ -125,6 +126,8 @@ mod op_center;
 mod op_news;
 mod op_queue;
 mod open_request;
+#[cfg(windows)]
+mod overlay_host;
 mod page_filter;
 mod palette;
 #[cfg(windows)]
@@ -192,7 +195,8 @@ use crate::app_windows::open_explorer;
 use crate::assets::Assets;
 use crate::bench::Bench;
 use crate::child_hosts::{
-    prewarm_shell_host, run_phone_host, run_shell_host, run_thumb_host, run_video_host,
+    prewarm_shell_host, run_overlay_host, run_phone_host, run_shell_host, run_thumb_host,
+    run_video_host,
 };
 use crate::cli::{Args, BenchArg, edit_label, parse_args, text_args};
 use crate::explorer::Services;
@@ -351,7 +355,12 @@ fn hand_to_explorer(target: &str) {
     reason = "Startup order (args, handoff to the resident process, window, settings-driven pieces) reads best top to bottom in one place"
 )]
 fn app_main(mut args: Args) {
-    if run_shell_host() || run_thumb_host() || run_video_host() || run_phone_host() {
+    if run_shell_host()
+        || run_thumb_host()
+        || run_overlay_host()
+        || run_video_host()
+        || run_phone_host()
+    {
         return;
     }
     // Launched by the old version (auto-update): wait for it to exit before taking over residency.

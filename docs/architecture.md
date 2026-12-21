@@ -52,10 +52,19 @@ When the platform needs something of the app (a setting, translated words, the v
 passes it in. The text users see for a platform error is the app's: `PlatformError` converts to
 `ShellError`, whose messages are in the app's locales.
 
-Code that only exists on Windows by nature (the uninstaller, the legacy tools, the menu and
+Code that only exists on Windows by nature (the uninstaller, the legacy tools, the menu, overlay and
 thumbnail host processes that keep shell extensions and decoders out of Arke) is declared under
 `#[cfg(windows)]` and may call `arke_platform::windows` directly. Everything else goes through the
 facades, so a port adds modules instead of editing shared code.
+
+Helper processes are `arke.exe` started with an argument (`--shell-host`, `--thumb-host`,
+`--overlay-host`, `--phone-host`, `--video-host`; `crates/app/src/child_hosts.rs`), one JSON message
+per line over stdin and stdout (`host_pipe.rs`). A host is where third-party code runs: the menu host
+loads context menu extensions, and the overlay host (`overlay_host.rs`, with
+`arke_platform::windows::overlay` inside it) loads the icon overlay identifiers programs register.
+Arke asks from a background thread, ends a host that doesn't answer in time, and never falls back to
+loading the code itself. `explorer/overlays.rs` reads a folder's overlays after its listing, like
+`explorer/cloud.rs` reads its sync states, and `render` only looks the result up.
 
 On systems Arke isn't ported to, the facades take stand-ins by the same names from
 `crates/app/src/platform/unported.rs`: they find nothing, do nothing, or fail as unsupported, so

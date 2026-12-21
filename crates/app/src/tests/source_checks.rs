@@ -1089,6 +1089,10 @@ const SHARED_STATE: &[(&str, &str)] = &[
          it as it is built",
     ),
     (
+        "overlay_host.rs STATE",
+        "icon overlay helper process handle; never drawn",
+    ),
+    (
         "thumb_host.rs CLOUD_STATE",
         "the host process for online-only files; pictures reach the views through the media store",
     ),

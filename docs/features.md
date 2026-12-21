@@ -127,6 +127,13 @@ used. Feedback in [issues](https://github.com/Koimsurai/Arke/issues) is welcome.
   server, a removable drive or online-only keeps the shortcut's icon.
 - In the icons view a folder shows the pictures it holds on its icon, or frames of its videos (on
   local drives).
+- Icon overlays (Settings › Browsing, "Icon overlays", off by default): the small status marks
+  programs register to be drawn over icons, such as a version control tick or a sync state, are
+  drawn over the icons of the folder shown, as File Explorer does. They come from those programs'
+  shell extensions, which run in a process of their own, never in Arke's, and are asked about the
+  items of local folders only. A mark changes when the list is read again (F5), not the moment the
+  program's state does; Windows uses at most 15 of the registered ones, in the order of their
+  registry names, so on a PC with many, the last ones show no mark.
 - Quick Look zooms text, documents and PDF pages (Ctrl+wheel), and Space can go to another preview
   program, such as QuickLook, instead.
 

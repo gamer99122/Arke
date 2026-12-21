@@ -160,6 +160,7 @@ impl Explorer {
             AppEvent::CloudScan { dir, version, scan } => {
                 self.handle_cloud_scan(dir, version, scan, cx);
             }
+            AppEvent::Overlays { dir, scan } => self.handle_overlay_scan(&dir, scan, cx),
             AppEvent::CloudFolderHint(dir) => self.cloud_folder_hint(&dir),
             AppEvent::CloudItems {
                 dir,

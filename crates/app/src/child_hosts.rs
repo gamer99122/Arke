@@ -1,13 +1,13 @@
-//! The hidden helper processes `arke.exe` also runs as: the menu, video thumbnail and
-//! video player hosts. The menu and thumbnail hosts keep shell extensions and decoders out of
-//! Arke on Windows; other systems have neither host.
+//! The hidden helper processes `arke.exe` also runs as: the menu, overlay, video thumbnail and
+//! video player hosts. The menu, overlay and thumbnail hosts keep shell extensions and decoders
+//! out of Arke on Windows; other systems have none of them.
 
 #[cfg(windows)]
 use std::time::Duration;
 
 use crate::video_host;
 #[cfg(windows)]
-use crate::{phone_host, platform, shell_host, thumb_host};
+use crate::{overlay_host, phone_host, platform, shell_host, thumb_host};
 
 /// `arke.exe --thumb-host`: the video thumbnail process (see `thumb_host.rs`). No window, no
 /// residency or settings.
@@ -50,6 +50,20 @@ pub(crate) fn run_phone_host() -> bool {
     true
 }
 
+/// `arke.exe --overlay-host`: loads the extensions that draw icon overlays (see `overlay_host.rs`).
+/// No window, no residency or settings.
+#[cfg(windows)]
+pub(crate) fn run_overlay_host() -> bool {
+    if std::env::args_os()
+        .nth(1)
+        .is_none_or(|a| a != overlay_host::HOST_ARG)
+    {
+        return false;
+    }
+    overlay_host::run();
+    true
+}
+
 /// `arke.exe --shell-host`: the menu process. No window, no residency or settings; only serves menu
 /// requests from Arke.
 #[cfg(windows)]
@@ -87,6 +101,12 @@ pub(crate) fn keep_menu_kinds(keep: bool) {
 /// There is no thumbnail host here: never this process's job.
 #[cfg(not(windows))]
 pub(crate) fn run_thumb_host() -> bool {
+    false
+}
+
+/// There is no overlay host here: never this process's job.
+#[cfg(not(windows))]
+pub(crate) fn run_overlay_host() -> bool {
     false
 }
 
