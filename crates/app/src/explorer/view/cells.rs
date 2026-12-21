@@ -586,15 +586,20 @@ pub(crate) fn with_app_badge(
 }
 
 /// `visual`, an item's icon `icon` wide, with the icon overlay a program registered for it
-/// (`explorer/overlays.rs`) over it: a picture as big as the icon, which is clear but for its mark.
+/// (`explorer/overlays.rs`) over it: a picture clear but for its mark, `OVERLAY_SHARE` of the icon
+/// wide and kept in its lower left corner, where the mark is, so the mark isn't bigger than the
+/// icon's own details.
 pub(crate) fn with_overlay(
     visual: AnyElement,
     overlay: Option<Arc<RenderImage>>,
     icon: Pixels,
 ) -> AnyElement {
+    /// How much of the icon's side the overlay picture takes.
+    const OVERLAY_SHARE: f32 = 0.6;
     let Some(overlay) = overlay else {
         return visual;
     };
+    let side = icon * OVERLAY_SHARE;
     div()
         .relative()
         .size(icon)
@@ -604,10 +609,10 @@ pub(crate) fn with_overlay(
             div()
                 .debug_selector(|| "icon-overlay".to_owned())
                 .absolute()
-                .top_0()
+                .bottom_0()
                 .left_0()
-                .size(icon)
-                .child(img(overlay).size(icon).object_fit(ObjectFit::Contain)),
+                .size(side)
+                .child(img(overlay).size(side).object_fit(ObjectFit::Contain)),
         )
         .into_any_element()
 }
