@@ -68,9 +68,13 @@ fn render(path: &Path, page: u32, max: (u32, u32)) -> Result<PdfRender, Platform
     let loaded = reader.LoadAsync(len)?.join()?;
     let mut png = vec![0; loaded as usize];
     reader.ReadBytes(&mut png)?;
-    let decoded = arke_core::thumbs::load_image(&png, image::ImageFormat::Png)
-        .map_err(|e| PlatformError::Io(std::io::Error::other(e)))?
-        .into_rgba8();
+    let mut decoded = arke_core::thumbs::load_image(&png, image::ImageFormat::Png)
+        .map_err(|e| PlatformError::Io(std::io::Error::other(e)))?;
+    // Windows multiplies the size asked for by the display scale (400 px come out as 800 at 200 %).
+    if (decoded.width(), decoded.height()) != (width, height) {
+        decoded = decoded.resize_exact(width, height, image::imageops::FilterType::Triangle);
+    }
+    let decoded = decoded.into_rgba8();
     Ok(PdfRender {
         pages,
         image: Thumbnail {
