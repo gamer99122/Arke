@@ -23,7 +23,7 @@ exclude = ["third_party"]
 [workspace.package]
 # Arke's version. Only the crates that use it take it (`arke-app` and `arke-indexd`): a crate with a
 # version is rebuilt, with everything that depends on it, each time the version changes.
-version = "0.14.1"
+version = "0.14.2"
 edition = "2024"
 rust-version = "1.100"
 license = "AGPL-3.0-only"
@@ -239,7 +239,8 @@ strip = "debuginfo"
 
 # Built for size: code that isn't what anything waits for. Signing in to a server waits for the
 # network, a typed pattern is parsed once. The ciphers of a transfer are other crates and stay as
-# fast as they are. Not `lopdf`: searching PDFs took half as long again.
+# fast as they are. Not `lopdf`: searching PDFs took half as long again. Not `arke-remote`: an FTP
+# folder listing took a fifth longer to read.
 [profile.release.package]
 p256 = { opt-level = "s" }
 p384 = { opt-level = "s" }

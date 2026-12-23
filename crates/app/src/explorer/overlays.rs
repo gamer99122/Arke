@@ -16,9 +16,10 @@ use std::sync::Arc;
 
 use arke_core::entry::EntryKind;
 use arke_core::thumbs::Thumbnail;
-use gpui::{Context, RenderImage};
+use gpui::{Context, Entity, RenderImage};
 
 use super::{AppEvent, Explorer, spawn_thread};
+use crate::settings::SettingsStore;
 
 /// Items asked about at a time: what a hung extension costs the batch it hangs on.
 #[cfg(windows)]
@@ -76,6 +77,19 @@ impl OverlayStates {
 }
 
 impl Explorer {
+    /// Follows the setting; the next render reads or drops the overlays.
+    pub(super) fn on_overlay_setting(
+        &mut self,
+        settings: Entity<SettingsStore>,
+        cx: &mut Context<Self>,
+    ) {
+        let on = settings.read(cx).settings.icon_overlays;
+        if self.display.icon_overlays != on {
+            self.display.icon_overlays = on;
+            cx.notify();
+        }
+    }
+
     /// Before each render: read the current folder's overlays when it is new or changed.
     pub(super) fn sync_overlays(&mut self, cx: &mut Context<Self>) {
         if !self.display.icon_overlays || !cfg!(windows) {
